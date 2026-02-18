@@ -1,0 +1,174 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Minimalist Leather Tote",
+      "category": "Bags",
+      "price": 12500,
+      "currency": "NGN",
+      "stockLevel": 8,
+      "images": [
+        "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&q=80"
+      ],
+      "description": "Handcrafted Italian leather tote with brass hardware. Perfect for work or weekend.",
+      "options": {
+        "colors": ["Black", "Tan", "Cognac"],
+        "sizes": ["Standard"]
+      },
+      "createdAt": "2025-02-01T10:00:00Z"
+    },
+    {
+      "id": "2",
+      "name": "Silk Blend Scarf",
+      "category": "Accessories",
+      "price": 4500,
+      "currency": "NGN",
+      "stockLevel": 15,
+      "images": [
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80"
+      ],
+      "description": "Luxurious silk-cotton blend scarf with hand-rolled edges. Versatile styling.",
+      "options": {
+        "colors": ["Ivory", "Sage", "Terracotta", "Navy"],
+        "sizes": ["One Size"]
+      },
+      "createdAt": "2025-02-03T14:30:00Z"
+    },
+    {
+      "id": "3",
+      "name": "Ceramic Coffee Mug Set",
+      "category": "Home",
+      "price": 6800,
+      "currency": "NGN",
+      "stockLevel": 5,
+      "images": [
+        "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=800&q=80"
+      ],
+      "description": "Set of 4 handmade ceramic mugs. Microwave and dishwasher safe.",
+      "options": {
+        "colors": ["Natural Clay", "Matte Black", "Cream"],
+        "sizes": ["350ml"]
+      },
+      "createdAt": "2025-02-05T09:15:00Z"
+    },
+    {
+      "id": "4",
+      "name": "Organic Cotton T-Shirt",
+      "category": "Clothing",
+      "price": 3200,
+      "currency": "NGN",
+      "stockLevel": 22,
+      "images": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80"
+      ],
+      "description": "Premium organic cotton tee. Pre-shrunk and enzyme washed for softness.",
+      "options": {
+        "colors": ["White", "Black", "Grey", "Navy", "Olive"],
+        "sizes": ["S", "M", "L", "XL"]
+      },
+      "createdAt": "2025-02-07T11:45:00Z"
+    },
+    {
+      "id": "5",
+      "name": "Stainless Steel Water Bottle",
+      "category": "Accessories",
+      "price": 5500,
+      "currency": "NGN",
+      "stockLevel": 12,
+      "images": [
+        "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&q=80"
+      ],
+      "description": "Insulated stainless steel bottle. Keeps drinks cold 24h, hot 12h.",
+      "options": {
+        "colors": ["Matte Black", "Rose Gold", "Silver"],
+        "sizes": ["500ml", "750ml", "1L"]
+      },
+      "createdAt": "2025-02-09T16:20:00Z"
+    },
+    {
+      "id": "6",
+      "name": "Wool Blend Throw Blanket",
+      "category": "Home",
+      "price": 9800,
+      "currency": "NGN",
+      "stockLevel": 7,
+      "images": [
+        "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"
+      ],
+      "description": "Soft wool-acrylic blend throw. Machine washable. Perfect for cozy evenings.",
+      "options": {
+        "colors": ["Charcoal", "Camel", "Cream", "Forest Green"],
+        "sizes": ["130x170cm"]
+      },
+      "createdAt": "2025-02-10T08:00:00Z"
+    },
+    {
+      "id": "7",
+      "name": "Leather Card Wallet",
+      "category": "Accessories",
+      "price": 4200,
+      "currency": "NGN",
+      "stockLevel": 18,
+      "images": [
+        "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80"
+      ],
+      "description": "Slim leather card holder. Holds 6-8 cards. RFID blocking.",
+      "options": {
+        "colors": ["Black", "Brown", "Navy"],
+        "sizes": ["Standard"]
+      },
+      "createdAt": "2025-02-12T13:10:00Z"
+    },
+    {
+      "id": "8",
+      "name": "Wireless Charging Pad",
+      "category": "Electronics",
+      "price": 7500,
+      "currency": "NGN",
+      "stockLevel": 10,
+      "images": [
+        "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&q=80"
+      ],
+      "description": "Fast wireless charging for Qi-enabled devices. Sleek aluminum design.",
+      "options": {
+        "colors": ["Space Grey", "Silver", "Rose Gold"],
+        "sizes": ["Standard"]
+      },
+      "createdAt": "2025-02-14T10:30:00Z"
+    },
+    {
+      "id": "9",
+      "name": "Canvas Backpack",
+      "category": "Bags",
+      "price": 8900,
+      "currency": "NGN",
+      "stockLevel": 6,
+      "images": [
+        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80"
+      ],
+      "description": "Durable waxed canvas backpack with leather straps. Laptop sleeve included.",
+      "options": {
+        "colors": ["Olive", "Navy", "Black"],
+        "sizes": ["Standard"]
+      },
+      "createdAt": "2025-02-16T09:00:00Z"
+    },
+    {
+      "id": "10",
+      "name": "Aromatherapy Diffuser",
+      "category": "Home",
+      "price": 6200,
+      "currency": "NGN",
+      "stockLevel": 14,
+      "images": [
+        "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80"
+      ],
+      "description": "Ultrasonic essential oil diffuser with LED mood lighting. 300ml capacity.",
+      "options": {
+        "colors": ["White", "Wood Grain", "Black"],
+        "sizes": ["300ml"]
+      },
+      "createdAt": "2025-02-18T15:40:00Z"
+    }
+  ]
+}

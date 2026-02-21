@@ -1,75 +1,102 @@
-import React, { createContext, useContext, useState } from 'react';
+// context/CartContext.jsx
+import React, { createContext, useState, useContext, useEffect } from 'react';
 
 const CartContext = createContext();
 
-export const useCart = () => useContext(CartContext);
+export const useCart = () => {
+  const context = useContext(CartContext);
+  if (!context) {
+    throw new Error('useCart must be used within a CartProvider');
+  }
+  return context;
+};
 
 export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [cart, setCart] = useState(() => {
+    const savedCart = localStorage.getItem('cart');
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
 
-  const addToCart = (product, selectedColor, selectedSize, quantity) => {
-    const cartItemId = `${product.id}-${selectedColor}-${selectedSize}`;
+  useEffect(() => {
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }, [cart]);
 
-    setCartItems(prev => {
-      const existing = prev.find(item => item.cartItemId === cartItemId);
+  const showToastMessage = (message) => {
+    setToastMessage(message);
+    setShowToast(true);
+    // Toast will be hidden by the Toast component after 3 seconds
+  };
 
-      if (existing) {
-        // If already in cart, increase quantity (respect stock limit)
-        return prev.map(item =>
-          item.cartItemId === cartItemId
-            ? { ...item, quantity: Math.min(item.quantity + quantity, product.stockLevel) }
+  const addToCart = (product, quantity = 1, selectedColor = '', selectedSize = '') => {
+    setCart(prevCart => {
+      const existingItem = prevCart.find(
+        item => item.id === product.id && 
+        item.selectedColor === selectedColor && 
+        item.selectedSize === selectedSize
+      );
+
+      if (existingItem) {
+        return prevCart.map(item =>
+          item.id === product.id && 
+          item.selectedColor === selectedColor && 
+          item.selectedSize === selectedSize
+            ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
 
-      // Add new item
-      return [...prev, {
-        cartItemId,
-        product,
+      return [...prevCart, {
+        ...product,
+        quantity,
         selectedColor,
         selectedSize,
-        quantity,
+        cartId: `${product.id}-${selectedColor}-${selectedSize}-${Date.now()}`
       }];
     });
-
-    setIsCartOpen(true); // Open cart drawer after adding
+    showToastMessage(`${product.name} added to cart`);
   };
 
-  const removeFromCart = (cartItemId) => {
-    setCartItems(prev => prev.filter(item => item.cartItemId !== cartItemId));
+  const removeFromCart = (cartId) => {
+    setCart(prevCart => prevCart.filter(item => item.cartId !== cartId));
+    showToastMessage('Item removed from cart');
   };
 
-  const updateQuantity = (cartItemId, newQuantity) => {
-    if (newQuantity <= 0) {
-      removeFromCart(cartItemId);
-      return;
-    }
-    setCartItems(prev =>
-      prev.map(item =>
-        item.cartItemId === cartItemId
-          ? { ...item, quantity: Math.min(newQuantity, item.product.stockLevel) }
-          : item
+  const updateQuantity = (cartId, newQuantity) => {
+    if (newQuantity < 1) return;
+    setCart(prevCart =>
+      prevCart.map(item =>
+        item.cartId === cartId ? { ...item, quantity: newQuantity } : item
       )
     );
   };
 
-  const clearCart = () => setCartItems([]);
+  const clearCart = () => {
+    setCart([]);
+    showToastMessage('Cart cleared');
+  };
 
-  const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const getCartTotal = () => {
+    return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+  };
+
+  const getCartCount = () => {
+    return cart.reduce((count, item) => count + item.quantity, 0);
+  };
 
   return (
     <CartContext.Provider value={{
-      cartItems,
+      cart,
       addToCart,
       removeFromCart,
       updateQuantity,
       clearCart,
-      totalItems,
-      totalPrice,
-      isCartOpen,
-      setIsCartOpen,
+      getCartTotal,
+      getCartCount,
+      showToast,
+      toastMessage,
+      setShowToast
     }}>
       {children}
     </CartContext.Provider>

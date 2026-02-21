@@ -45,7 +45,7 @@ const LandingPage = () => {
 
             <p className="text-lg md:text-xl text-white/80 mb-12 max-w-2xl leading-relaxed animate-fade-in" style={{ animationDelay: '0.4s' }}>
               Discover our handpicked collection of products. 
-              Browse, choose, and order directly—all with real prices and instant WhatsApp checkout.
+              Browse, choose, and order directly, all with real prices and instant WhatsApp checkout.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 animate-scale-in" style={{ animationDelay: '0.6s' }}>

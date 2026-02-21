@@ -108,7 +108,7 @@ Please confirm availability and delivery details.`;
                     <img 
                       src={item.images[0]} 
                       alt={item.name}
-                      className="w-20 h-20 object-cover rounded-lg bg-gray-100"
+                      className="w-22 h-full object-cover rounded-lg bg-gray-100"
                     />
                     <div className="flex-1 min-w-0">
                       <h4 className="font-display text-xl text-gray-900 line-clamp-1">{item.name}</h4>

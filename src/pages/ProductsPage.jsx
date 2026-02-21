@@ -122,10 +122,10 @@ const ProductsPage = () => {
                 onChange={(e) => setSortBy(e.target.value)}
                 className="px-5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#c9a96e] text-sm font-medium cursor-pointer"
               >
-                <option value="featured">âœ¨ Featured</option>
-                <option value="name">A â†’ Z</option>
-                <option value="price-low">Price: Low â†’ High</option>
-                <option value="price-high">Price: High â†’ Low</option>
+                <option value="featured"> Featured</option>
+                <option value="name">A - Z</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
               </select>
             </div>
           </div>
